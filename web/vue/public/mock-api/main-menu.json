@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "label": "Home", "url": "#hero" },
+    { "label": "About Us", "url": "#about" },
+    { "label": "Services", "url": "#services" },
+    { "label": "News", "url": "#news" },
+    { "label": "Contact", "url": "#contact" },
+    { "label": "Footer", "url": "#footer" }
+  ]
+}

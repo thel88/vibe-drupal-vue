@@ -1,0 +1,8 @@
+name: Vibe Landing Content Import
+type: module
+description: 'Imports the Vue mock API JSON files into the Drupal content model for the landing page.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - vibe_landing_content_model

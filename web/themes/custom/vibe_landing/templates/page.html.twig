@@ -1,0 +1,80 @@
+{#
+/**
+ * @file
+ * Default page template for non-front pages.
+ */
+#}
+{% set shell = theme_shell|default({}) %}
+{% set footer = theme_footer|default({}) %}
+{% set menu = theme_menu|default({}) %}
+
+<div class="vibe-shell">
+  <header class="vibe-header vibe-header--compact" role="banner">
+    <div class="vibe-header__bar">
+      <div class="vibe-container vibe-header__bar-inner">
+        <a class="vibe-brand" href="{{ front_page }}">
+          <span class="vibe-brand__mark">{{ shell.brand.mark|default('DL') }}</span>
+          <span class="vibe-brand__text">
+            <span class="vibe-brand__name">{{ shell.brand.name|default(theme_site_name) }}</span>
+            <span class="vibe-brand__tagline">{{ shell.brand.tagline|default('Frontend theme') }}</span>
+          </span>
+        </a>
+
+        {% if shell.headerBar.email is defined %}
+          <a class="vibe-header__meta-link" href="mailto:{{ shell.headerBar.email }}">{{ shell.headerBar.email }}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if menu.items is defined and menu.items %}
+      <div class="vibe-container vibe-header__nav-row">
+        <nav class="vibe-nav" aria-label="{{ 'Primary navigation'|t }}">
+          {% for item in menu.items %}
+            <a class="vibe-nav__link" href="{{ item.url }}">{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    {% endif %}
+  </header>
+
+  <main id="main-content" class="vibe-main vibe-main--content" role="main">
+    <div class="vibe-container">
+      {{ page.highlighted }}
+      {{ page.breadcrumb }}
+      {{ page.help }}
+
+      <section class="vibe-card vibe-content-card">
+        {{ page.content }}
+      </section>
+    </div>
+  </main>
+
+  <footer class="vibe-footer" role="contentinfo">
+    <div class="vibe-container">
+      <div class="vibe-card vibe-footer__card">
+        <div class="vibe-footer__grid vibe-footer__grid--simple">
+          <div>
+            <p class="vibe-footer__brand">{{ footer.brand.name|default(theme_site_name) }}</p>
+            <p class="vibe-footer__description">
+              {{ footer.brand.description|default('Drupal frontend theme powered by the custom Vibe Landing theme.') }}
+            </p>
+          </div>
+
+          <div>
+            <p class="vibe-footer__heading">{{ 'Quick links'|t }}</p>
+            <div class="vibe-footer__links">
+              <a href="{{ front_page }}">{{ 'Front page'|t }}</a>
+              {% if footer.contact.email is defined %}
+                <a href="mailto:{{ footer.contact.email }}">{{ footer.contact.email }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        {% if footer.copyright is defined %}
+          <div class="vibe-footer__legal">{{ footer.copyright }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </footer>
+</div>

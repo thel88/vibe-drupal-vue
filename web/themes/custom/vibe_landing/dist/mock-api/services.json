@@ -1,0 +1,37 @@
+{
+  "eyebrow": "Services",
+  "title": "Programs designed for serious English progress",
+  "description": "Each service block is loaded independently from JSON today and can later map directly to Drupal 10 REST or JSON:API endpoints.",
+  "items": [
+    {
+      "code": "01",
+      "title": "IELTS Foundation",
+      "description": "For learners building vocabulary, grammar control, and core listening-reading habits before moving into band-focused drills.",
+      "features": [
+        "Grammar repair and sentence pattern review",
+        "Vocabulary themes for daily study",
+        "Weekly listening and reading checkpoints"
+      ]
+    },
+    {
+      "code": "02",
+      "title": "IELTS Band Booster",
+      "description": "For students targeting 6.5 to 7.5 with tighter feedback loops, exam strategy, and timed practice sets.",
+      "features": [
+        "Task 1 and Task 2 correction framework",
+        "Speaking mock test with coach notes",
+        "Band-score analytics by skill"
+      ]
+    },
+    {
+      "code": "03",
+      "title": "Private Score Sprint",
+      "description": "A short intensive track for deadlines such as visa filing, university admission, or scholarship applications.",
+      "features": [
+        "1:1 coaching schedule",
+        "Custom weekly study dashboard",
+        "Priority review for writing and speaking"
+      ]
+    }
+  ]
+}

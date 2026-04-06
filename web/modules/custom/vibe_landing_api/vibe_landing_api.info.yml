@@ -1,0 +1,9 @@
+name: Vibe Landing API
+type: module
+description: 'Exposes backend JSON endpoints for the Vue landing page.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:serialization
+  - vibe_landing_content_model

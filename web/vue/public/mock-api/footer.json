@@ -1,0 +1,23 @@
+{
+  "brand": {
+    "name": "BrightPath IELTS",
+    "description": "A focused English and IELTS learning studio for students who want a clear path to measurable score improvement."
+  },
+  "quickLinks": [
+    { "label": "Hero Banner", "url": "#hero" },
+    { "label": "About Us", "url": "#about" },
+    { "label": "Services", "url": "#services" },
+    { "label": "News", "url": "#news" }
+  ],
+  "programLinks": [
+    { "label": "Foundation", "url": "#services" },
+    { "label": "Band Booster", "url": "#services" },
+    { "label": "Private Sprint", "url": "#services" }
+  ],
+  "contact": {
+    "address": "District 3, Ho Chi Minh City",
+    "phone": "+84 28 5555 2026",
+    "email": "hello@brightpathielts.com"
+  },
+  "copyright": "© 2026 BrightPath IELTS. Mock JSON content ready to swap with Drupal 10 APIs."
+}

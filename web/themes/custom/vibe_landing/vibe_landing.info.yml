@@ -1,0 +1,14 @@
+name: Vibe Landing
+type: theme
+base theme: false
+description: 'Custom frontend landing theme based on the FE implementation in web/vue.'
+core_version_requirement: ^11
+regions:
+  header: Header
+  primary_menu: Primary menu
+  secondary_menu: Secondary menu
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  help: Help
+  content: Content
+  footer: Footer

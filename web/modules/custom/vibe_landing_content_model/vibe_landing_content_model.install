@@ -1,0 +1,833 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\node\Entity\NodeType;
+
+/**
+ * Implements hook_install().
+ */
+function vibe_landing_content_model_install(): void {
+  foreach (_vibe_landing_content_model_content_types() as $type => $definition) {
+    _vibe_landing_content_model_create_content_type($type, $definition);
+  }
+
+  foreach (_vibe_landing_content_model_field_storages() as $field_name => $definition) {
+    _vibe_landing_content_model_create_field_storage($field_name, $definition);
+  }
+
+  foreach (_vibe_landing_content_model_bundle_fields() as $bundle => $fields) {
+    foreach ($fields as $field_name => $definition) {
+      _vibe_landing_content_model_create_field_instance($bundle, $field_name, $definition);
+    }
+  }
+
+  foreach (_vibe_landing_content_model_form_displays() as $bundle => $definition) {
+    _vibe_landing_content_model_create_form_display($bundle, $definition);
+  }
+
+  foreach (_vibe_landing_content_model_view_displays() as $bundle => $definition) {
+    _vibe_landing_content_model_create_view_display($bundle, $definition);
+  }
+}
+
+/**
+ * Returns content type definitions.
+ */
+function _vibe_landing_content_model_content_types(): array {
+  return [
+    'landing_site_shell' => [
+      'name' => 'Landing Site Shell',
+      'description' => 'Branding and top header data from site-shell.json.',
+    ],
+    'landing_menu_link' => [
+      'name' => 'Landing Menu Link',
+      'description' => 'Navigation items from main-menu.json.',
+    ],
+    'landing_hero_banner' => [
+      'name' => 'Landing Hero Banner',
+      'description' => 'Hero section settings from hero-banner.json.',
+    ],
+    'landing_hero_metric' => [
+      'name' => 'Landing Hero Metric',
+      'description' => 'Metric items nested under the hero banner.',
+    ],
+    'landing_spotlight_item' => [
+      'name' => 'Landing Spotlight Item',
+      'description' => 'Weekly roadmap spotlight items nested under the hero banner.',
+    ],
+    'landing_about' => [
+      'name' => 'Landing About Section',
+      'description' => 'About section container from about-us.json.',
+    ],
+    'landing_highlight' => [
+      'name' => 'Landing Highlight',
+      'description' => 'Highlight cards nested under the about section.',
+    ],
+    'landing_reason' => [
+      'name' => 'Landing Reason',
+      'description' => 'Reason cards nested under the about section.',
+    ],
+    'landing_stat' => [
+      'name' => 'Landing Stat',
+      'description' => 'Stat cards reused by the about section.',
+    ],
+    'landing_service_section' => [
+      'name' => 'Landing Service Section',
+      'description' => 'Service section intro and references from services.json.',
+    ],
+    'landing_service' => [
+      'name' => 'Landing Service',
+      'description' => 'Individual service/program cards.',
+    ],
+    'landing_news_section' => [
+      'name' => 'Landing News Section',
+      'description' => 'News section intro and references from news.json.',
+    ],
+    'landing_news_item' => [
+      'name' => 'Landing News Item',
+      'description' => 'Individual news cards.',
+    ],
+    'landing_contact_form' => [
+      'name' => 'Landing Contact Form',
+      'description' => 'Contact form settings from contact-form.json.',
+    ],
+    'landing_contact_detail' => [
+      'name' => 'Landing Contact Detail',
+      'description' => 'Contact detail cards nested under the contact form section.',
+    ],
+    'landing_contact_submit' => [
+      'name' => 'Landing Contact Submit',
+      'description' => 'Response payload used by the contact-submit endpoint.',
+    ],
+    'landing_footer' => [
+      'name' => 'Landing Footer',
+      'description' => 'Footer shell data from footer.json.',
+    ],
+    'landing_footer_link' => [
+      'name' => 'Landing Footer Link',
+      'description' => 'Quick/program footer links.',
+    ],
+  ];
+}
+
+/**
+ * Returns field storage definitions shared across bundles.
+ */
+function _vibe_landing_content_model_field_storages(): array {
+  return [
+    'field_mark' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 32],
+    ],
+    'field_tagline' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_schedule' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_email_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_cta_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_cta_url' => [
+      'type' => 'link',
+      'settings' => ['link_type' => 17, 'title' => DRUPAL_DISABLED],
+    ],
+    'field_students_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_score_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_link_url' => [
+      'type' => 'link',
+      'settings' => ['link_type' => 17, 'title' => DRUPAL_DISABLED],
+    ],
+    'field_weight' => [
+      'type' => 'integer',
+      'settings' => ['min' => -999, 'max' => 999],
+    ],
+    'field_section' => [
+      'type' => 'list_string',
+      'settings' => [
+        'allowed_values' => [
+          'main' => 'Main menu',
+          'quick' => 'Quick links',
+          'program' => 'Program links',
+        ],
+      ],
+    ],
+    'field_eyebrow' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_description_long' => [
+      'type' => 'text_long',
+      'settings' => [],
+    ],
+    'field_primary_cta_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_primary_cta_url' => [
+      'type' => 'link',
+      'settings' => ['link_type' => 17, 'title' => DRUPAL_DISABLED],
+    ],
+    'field_secondary_cta_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_secondary_cta_url' => [
+      'type' => 'link',
+      'settings' => ['link_type' => 17, 'title' => DRUPAL_DISABLED],
+    ],
+    'field_spotlight_badge' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_spotlight_title' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_spotlight_description' => [
+      'type' => 'text_long',
+      'settings' => [],
+    ],
+    'field_value_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_meta_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_ref_metrics' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_spotlight_items' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_highlights' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_reasons' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_stats' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_services' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_feature_items' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+      'cardinality' => -1,
+    ],
+    'field_ref_news_items' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_category' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_date_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_excerpt' => [
+      'type' => 'text_long',
+      'settings' => [],
+    ],
+    'field_background' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 512],
+    ],
+    'field_form_id' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 128],
+    ],
+    'field_submit_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_goal_options' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 64],
+      'cardinality' => -1,
+    ],
+    'field_message_text' => [
+      'type' => 'string_long',
+      'settings' => [],
+    ],
+    'field_ref_contact_details' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_address_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_phone_text' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 255],
+    ],
+    'field_copyright_text' => [
+      'type' => 'string_long',
+      'settings' => [],
+    ],
+    'field_ref_quick_links' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_ref_program_links' => [
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'node'],
+      'cardinality' => -1,
+    ],
+    'field_index_label' => [
+      'type' => 'string',
+      'settings' => ['max_length' => 32],
+    ],
+  ];
+}
+
+/**
+ * Returns field instances per bundle.
+ */
+function _vibe_landing_content_model_bundle_fields(): array {
+  return [
+    'landing_site_shell' => [
+      'field_mark' => ['label' => 'Brand mark'],
+      'field_tagline' => ['label' => 'Tagline'],
+      'field_schedule' => ['label' => 'Schedule'],
+      'field_email_text' => ['label' => 'Email'],
+      'field_cta_label' => ['label' => 'CTA label'],
+      'field_cta_url' => ['label' => 'CTA URL'],
+      'field_students_text' => ['label' => 'Students text'],
+      'field_score_text' => ['label' => 'Score text'],
+    ],
+    'landing_menu_link' => [
+      'field_link_url' => ['label' => 'URL'],
+      'field_section' => ['label' => 'Section'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_hero_banner' => [
+      'field_eyebrow' => ['label' => 'Eyebrow'],
+      'field_description_long' => ['label' => 'Description'],
+      'field_primary_cta_label' => ['label' => 'Primary CTA label'],
+      'field_primary_cta_url' => ['label' => 'Primary CTA URL'],
+      'field_secondary_cta_label' => ['label' => 'Secondary CTA label'],
+      'field_secondary_cta_url' => ['label' => 'Secondary CTA URL'],
+      'field_ref_metrics' => [
+        'label' => 'Metrics',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_hero_metric']),
+      ],
+      'field_spotlight_badge' => ['label' => 'Spotlight badge'],
+      'field_spotlight_title' => ['label' => 'Spotlight title'],
+      'field_spotlight_description' => ['label' => 'Spotlight description'],
+      'field_ref_spotlight_items' => [
+        'label' => 'Spotlight items',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_spotlight_item']),
+      ],
+    ],
+    'landing_hero_metric' => [
+      'field_value_text' => ['label' => 'Value'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_spotlight_item' => [
+      'field_description_long' => ['label' => 'Description'],
+      'field_meta_text' => ['label' => 'Meta'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_about' => [
+      'field_eyebrow' => ['label' => 'Eyebrow'],
+      'field_description_long' => ['label' => 'Description'],
+      'field_ref_highlights' => [
+        'label' => 'Highlights',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_highlight']),
+      ],
+      'field_ref_reasons' => [
+        'label' => 'Reasons',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_reason']),
+      ],
+      'field_ref_stats' => [
+        'label' => 'Stats',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_stat']),
+      ],
+    ],
+    'landing_highlight' => [
+      'field_description_long' => ['label' => 'Description'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_reason' => [
+      'field_index_label' => ['label' => 'Index'],
+      'field_description_long' => ['label' => 'Text'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_stat' => [
+      'field_value_text' => ['label' => 'Value'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_service_section' => [
+      'field_eyebrow' => ['label' => 'Eyebrow'],
+      'field_description_long' => ['label' => 'Description'],
+      'field_ref_services' => [
+        'label' => 'Services',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_service']),
+      ],
+    ],
+    'landing_service' => [
+      'field_mark' => ['label' => 'Code'],
+      'field_description_long' => ['label' => 'Description'],
+      'field_feature_items' => ['label' => 'Features'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_news_section' => [
+      'field_eyebrow' => ['label' => 'Eyebrow'],
+      'field_cta_label' => ['label' => 'CTA label'],
+      'field_cta_url' => ['label' => 'CTA URL'],
+      'field_ref_news_items' => [
+        'label' => 'News items',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_news_item']),
+      ],
+    ],
+    'landing_news_item' => [
+      'field_category' => ['label' => 'Category'],
+      'field_date_label' => ['label' => 'Date label'],
+      'field_excerpt' => ['label' => 'Excerpt'],
+      'field_link_url' => ['label' => 'Article URL'],
+      'field_background' => ['label' => 'Background gradient'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_contact_form' => [
+      'field_form_id' => ['label' => 'Form ID'],
+      'field_eyebrow' => ['label' => 'Eyebrow'],
+      'field_description_long' => ['label' => 'Description'],
+      'field_submit_label' => ['label' => 'Submit label'],
+      'field_goal_options' => ['label' => 'Goal options'],
+      'field_ref_contact_details' => [
+        'label' => 'Contact details',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_contact_detail']),
+      ],
+    ],
+    'landing_contact_detail' => [
+      'field_value_text' => ['label' => 'Value'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+    'landing_contact_submit' => [
+      'field_message_text' => ['label' => 'Message'],
+    ],
+    'landing_footer' => [
+      'field_description_long' => ['label' => 'Brand description'],
+      'field_ref_quick_links' => [
+        'label' => 'Quick links',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_footer_link']),
+      ],
+      'field_ref_program_links' => [
+        'label' => 'Program links',
+        'handler' => 'default:node',
+        'handler_settings' => _vibe_landing_content_model_reference_settings(['landing_footer_link']),
+      ],
+      'field_address_text' => ['label' => 'Address'],
+      'field_phone_text' => ['label' => 'Phone'],
+      'field_email_text' => ['label' => 'Email'],
+      'field_copyright_text' => ['label' => 'Copyright'],
+    ],
+    'landing_footer_link' => [
+      'field_link_url' => ['label' => 'URL'],
+      'field_section' => ['label' => 'Section'],
+      'field_weight' => ['label' => 'Weight'],
+    ],
+  ];
+}
+
+/**
+ * Returns form display definitions per bundle.
+ */
+function _vibe_landing_content_model_form_displays(): array {
+  return _vibe_landing_content_model_display_map();
+}
+
+/**
+ * Returns view display definitions per bundle.
+ */
+function _vibe_landing_content_model_view_displays(): array {
+  return _vibe_landing_content_model_display_map();
+}
+
+/**
+ * Creates a content type if it does not exist.
+ */
+function _vibe_landing_content_model_create_content_type(string $type, array $definition): void {
+  if (NodeType::load($type)) {
+    return;
+  }
+
+  $node_type = NodeType::create([
+    'type' => $type,
+    'name' => $definition['name'],
+    'description' => $definition['description'],
+    'new_revision' => FALSE,
+    'preview_mode' => 0,
+    'display_submitted' => FALSE,
+  ]);
+  $node_type->save();
+}
+
+/**
+ * Creates a field storage config if it does not exist.
+ */
+function _vibe_landing_content_model_create_field_storage(string $field_name, array $definition): void {
+  $storage = FieldStorageConfig::loadByName('node', $field_name);
+  if ($storage) {
+    return;
+  }
+
+  FieldStorageConfig::create([
+    'field_name' => $field_name,
+    'entity_type' => 'node',
+    'type' => $definition['type'],
+    'settings' => $definition['settings'] ?? [],
+    'cardinality' => $definition['cardinality'] ?? 1,
+    'translatable' => FALSE,
+  ])->save();
+}
+
+/**
+ * Creates a field instance if it does not exist.
+ */
+function _vibe_landing_content_model_create_field_instance(string $bundle, string $field_name, array $definition): void {
+  $field = FieldConfig::loadByName('node', $bundle, $field_name);
+  if ($field) {
+    return;
+  }
+
+  $values = [
+    'field_name' => $field_name,
+    'entity_type' => 'node',
+    'bundle' => $bundle,
+    'label' => $definition['label'],
+    'required' => FALSE,
+    'settings' => $definition['settings'] ?? [],
+  ];
+
+  if (isset($definition['handler'])) {
+    $values['handler'] = $definition['handler'];
+    $values['handler_settings'] = $definition['handler_settings'] ?? [];
+  }
+
+  FieldConfig::create($values)->save();
+}
+
+/**
+ * Creates form display configuration.
+ */
+function _vibe_landing_content_model_create_form_display(string $bundle, array $definition): void {
+  $display = EntityFormDisplay::load("node.$bundle.default");
+  if (!$display) {
+    $display = EntityFormDisplay::create([
+      'targetEntityType' => 'node',
+      'bundle' => $bundle,
+      'mode' => 'default',
+      'status' => TRUE,
+    ]);
+  }
+
+  $display->setComponent('title', [
+    'type' => 'string_textfield',
+    'weight' => -10,
+    'region' => 'content',
+  ]);
+
+  $weight = 0;
+  foreach ($definition as $field_name => $component) {
+    $display->setComponent($field_name, [
+      'type' => $component['form_type'],
+      'weight' => $weight++,
+      'region' => 'content',
+      'settings' => $component['form_settings'] ?? [],
+    ]);
+  }
+
+  $display->save();
+}
+
+/**
+ * Creates view display configuration.
+ */
+function _vibe_landing_content_model_create_view_display(string $bundle, array $definition): void {
+  $display = EntityViewDisplay::load("node.$bundle.default");
+  if (!$display) {
+    $display = EntityViewDisplay::create([
+      'targetEntityType' => 'node',
+      'bundle' => $bundle,
+      'mode' => 'default',
+      'status' => TRUE,
+    ]);
+  }
+
+  $display->setComponent('title', [
+    'type' => 'string',
+    'label' => 'above',
+    'weight' => -10,
+    'region' => 'content',
+  ]);
+
+  $weight = 0;
+  foreach ($definition as $field_name => $component) {
+    $display->setComponent($field_name, [
+      'type' => $component['view_type'],
+      'label' => 'above',
+      'weight' => $weight++,
+      'region' => 'content',
+      'settings' => $component['view_settings'] ?? [],
+    ]);
+  }
+
+  $display->save();
+}
+
+/**
+ * Maps bundles to form and view widgets/formatters.
+ */
+function _vibe_landing_content_model_display_map(): array {
+  $text_field = [
+    'form_type' => 'string_textfield',
+    'view_type' => 'string',
+  ];
+  $long_text = [
+    'form_type' => 'text_textarea',
+    'view_type' => 'text_default',
+  ];
+  $link = [
+    'form_type' => 'link_default',
+    'view_type' => 'link',
+  ];
+  $number = [
+    'form_type' => 'number',
+    'view_type' => 'number_integer',
+  ];
+  $list = [
+    'form_type' => 'options_select',
+    'view_type' => 'list_default',
+  ];
+  $long_string = [
+    'form_type' => 'string_textarea',
+    'view_type' => 'basic_string',
+  ];
+  $entity_ref = [
+    'form_type' => 'entity_reference_autocomplete',
+    'view_type' => 'entity_reference_label',
+    'form_settings' => [
+      'match_operator' => 'CONTAINS',
+      'size' => 60,
+      'placeholder' => '',
+    ],
+    'view_settings' => ['link' => TRUE],
+  ];
+
+  return [
+    'landing_site_shell' => [
+      'field_mark' => $text_field,
+      'field_tagline' => $text_field,
+      'field_schedule' => $text_field,
+      'field_email_text' => $text_field,
+      'field_cta_label' => $text_field,
+      'field_cta_url' => $link,
+      'field_students_text' => $text_field,
+      'field_score_text' => $text_field,
+    ],
+    'landing_menu_link' => [
+      'field_link_url' => $link,
+      'field_section' => $list,
+      'field_weight' => $number,
+    ],
+    'landing_hero_banner' => [
+      'field_eyebrow' => $text_field,
+      'field_description_long' => $long_text,
+      'field_primary_cta_label' => $text_field,
+      'field_primary_cta_url' => $link,
+      'field_secondary_cta_label' => $text_field,
+      'field_secondary_cta_url' => $link,
+      'field_ref_metrics' => $entity_ref,
+      'field_spotlight_badge' => $text_field,
+      'field_spotlight_title' => $text_field,
+      'field_spotlight_description' => $long_text,
+      'field_ref_spotlight_items' => $entity_ref,
+    ],
+    'landing_hero_metric' => [
+      'field_value_text' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_spotlight_item' => [
+      'field_description_long' => $long_text,
+      'field_meta_text' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_about' => [
+      'field_eyebrow' => $text_field,
+      'field_description_long' => $long_text,
+      'field_ref_highlights' => $entity_ref,
+      'field_ref_reasons' => $entity_ref,
+      'field_ref_stats' => $entity_ref,
+    ],
+    'landing_highlight' => [
+      'field_description_long' => $long_text,
+      'field_weight' => $number,
+    ],
+    'landing_reason' => [
+      'field_index_label' => $text_field,
+      'field_description_long' => $long_text,
+      'field_weight' => $number,
+    ],
+    'landing_stat' => [
+      'field_value_text' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_service_section' => [
+      'field_eyebrow' => $text_field,
+      'field_description_long' => $long_text,
+      'field_ref_services' => $entity_ref,
+    ],
+    'landing_service' => [
+      'field_mark' => $text_field,
+      'field_description_long' => $long_text,
+      'field_feature_items' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_news_section' => [
+      'field_eyebrow' => $text_field,
+      'field_cta_label' => $text_field,
+      'field_cta_url' => $link,
+      'field_ref_news_items' => $entity_ref,
+    ],
+    'landing_news_item' => [
+      'field_category' => $text_field,
+      'field_date_label' => $text_field,
+      'field_excerpt' => $long_text,
+      'field_link_url' => $link,
+      'field_background' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_contact_form' => [
+      'field_form_id' => $text_field,
+      'field_eyebrow' => $text_field,
+      'field_description_long' => $long_text,
+      'field_submit_label' => $text_field,
+      'field_goal_options' => $text_field,
+      'field_ref_contact_details' => $entity_ref,
+    ],
+    'landing_contact_detail' => [
+      'field_value_text' => $text_field,
+      'field_weight' => $number,
+    ],
+    'landing_contact_submit' => [
+      'field_message_text' => $long_string,
+    ],
+    'landing_footer' => [
+      'field_description_long' => $long_text,
+      'field_ref_quick_links' => $entity_ref,
+      'field_ref_program_links' => $entity_ref,
+      'field_address_text' => $text_field,
+      'field_phone_text' => $text_field,
+      'field_email_text' => $text_field,
+      'field_copyright_text' => $long_string,
+    ],
+    'landing_footer_link' => [
+      'field_link_url' => $link,
+      'field_section' => $list,
+      'field_weight' => $number,
+    ],
+  ];
+}
+
+/**
+ * Returns entity reference handler settings for node bundles.
+ */
+function _vibe_landing_content_model_reference_settings(array $bundles): array {
+  $target_bundles = [];
+  foreach ($bundles as $bundle) {
+    $target_bundles[$bundle] = $bundle;
+  }
+
+  return [
+    'target_bundles' => $target_bundles,
+    'sort' => [
+      'field' => 'title',
+      'direction' => 'ASC',
+    ],
+    'auto_create' => FALSE,
+  ];
+}
+
+/**
+ * Adds the missing contact submit bundle and field for existing installs.
+ */
+function vibe_landing_content_model_update_11001(): void {
+  _vibe_landing_content_model_create_content_type('landing_contact_submit', [
+    'name' => 'Landing Contact Submit',
+    'description' => 'Response payload used by the contact-submit endpoint.',
+  ]);
+
+  _vibe_landing_content_model_create_field_storage('field_message_text', [
+    'type' => 'string_long',
+    'settings' => [],
+  ]);
+
+  _vibe_landing_content_model_create_field_instance('landing_contact_submit', 'field_message_text', [
+    'label' => 'Message',
+  ]);
+
+  _vibe_landing_content_model_create_form_display('landing_contact_submit', [
+    'field_message_text' => [
+      'form_type' => 'string_textarea',
+      'view_type' => 'basic_string',
+    ],
+  ]);
+
+  _vibe_landing_content_model_create_view_display('landing_contact_submit', [
+    'field_message_text' => [
+      'form_type' => 'string_textarea',
+      'view_type' => 'basic_string',
+    ],
+  ]);
+}

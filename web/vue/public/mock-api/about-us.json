@@ -1,0 +1,37 @@
+{
+  "eyebrow": "About Us",
+  "title": "We teach study discipline, not just IELTS tips.",
+  "description": "Our team designs practical English study systems for learners who need a score for study abroad, immigration, or career growth. Every learner gets a roadmap based on baseline level, time budget, and target band.",
+  "highlights": [
+    {
+      "title": "Coach-led planning",
+      "description": "Students get weekly study targets with realistic workload and score checkpoints."
+    },
+    {
+      "title": "Feedback built in",
+      "description": "Writing and speaking correction happen inside the program, not as an extra add-on."
+    }
+  ],
+  "reasons": [
+    {
+      "index": "01",
+      "label": "Personalized band strategy",
+      "text": "The curriculum changes based on the gap between current score and target score."
+    },
+    {
+      "index": "02",
+      "label": "Real exam pressure practice",
+      "text": "Learners train with timed tasks, review logs, and exam-style speaking simulations."
+    },
+    {
+      "index": "03",
+      "label": "Visible progress each week",
+      "text": "Short progress cycles make it easy to spot what improved and what still needs intervention."
+    }
+  ],
+  "stats": [
+    { "value": "350+", "label": "Weekly speaking recordings reviewed" },
+    { "value": "90 min", "label": "Average focused study block" },
+    { "value": "1:8", "label": "Coach to learner support ratio" }
+  ]
+}

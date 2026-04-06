@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Component\Serialization\Json;
+
+/**
+ * @file
+ * Theme hooks for the Vibe Landing theme.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function vibe_landing_preprocess_page(array &$variables): void {
+  $variables['#attached']['library'][] = 'vibe_landing/base';
+  $variables['theme_site_name'] = _vibe_landing_site_name();
+  $variables['theme_shell'] = _vibe_landing_load_json('site-shell');
+  $variables['theme_menu'] = _vibe_landing_load_json('main-menu');
+  $variables['theme_footer'] = _vibe_landing_load_json('footer');
+
+  if (empty($variables['is_front'])) {
+    $variables['#attached']['library'][] = 'vibe_landing/legacy_theme';
+  }
+}
+
+/**
+ * Loads landing data from the FE mock API directory.
+ */
+function _vibe_landing_load_json(string $name): array {
+  static $cache = [];
+
+  if (array_key_exists($name, $cache)) {
+    return $cache[$name];
+  }
+
+  $path = DRUPAL_ROOT . '/vue/public/mock-api/' . $name . '.json';
+  if (!is_file($path) || !is_readable($path)) {
+    $cache[$name] = [];
+    return $cache[$name];
+  }
+
+  $data = Json::decode((string) file_get_contents($path));
+  $cache[$name] = is_array($data) ? $data : [];
+
+  return $cache[$name];
+}
+
+/**
+ * Resolves the site name with a sensible fallback.
+ */
+function _vibe_landing_site_name(): string {
+  $name = \Drupal::config('system.site')->get('name');
+  return is_string($name) && $name !== '' ? $name : 'Drupal site';
+}

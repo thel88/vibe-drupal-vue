@@ -1,0 +1,10 @@
+name: Vibe Landing Content Model
+type: module
+description: 'Creates Drupal content types and fields matching the mock API structure used by web/vue/public/mock-api.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:text
+  - drupal:link
+  - drupal:options

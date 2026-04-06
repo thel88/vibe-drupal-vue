@@ -1,0 +1,5 @@
+services:
+  vibe_landing_content_import.importer:
+    class: Drupal\vibe_landing_content_import\Service\LandingContentImporter
+    arguments:
+      - '@entity_type.manager'

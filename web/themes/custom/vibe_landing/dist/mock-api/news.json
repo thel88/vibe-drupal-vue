@@ -1,0 +1,34 @@
+{
+  "eyebrow": "News",
+  "title": "Fresh study insights from the IELTS desk",
+  "cta": {
+    "label": "View All Articles",
+    "url": "#news"
+  },
+  "items": [
+    {
+      "category": "Study Plan",
+      "date": "April 03, 2026",
+      "title": "How to structure a 90-minute IELTS self-study session",
+      "excerpt": "A simple framework to split time across input, timed practice, correction, and review without wasting energy.",
+      "url": "#contact",
+      "background": "linear-gradient(135deg, rgba(14, 165, 233, 0.78), rgba(79, 70, 229, 0.68), rgba(34, 211, 238, 0.62))"
+    },
+    {
+      "category": "Writing",
+      "date": "April 03, 2026",
+      "title": "Three writing habits that consistently improve band scores",
+      "excerpt": "Why idea grouping, sentence control, and post-task revision matter more than memorized templates.",
+      "url": "#contact",
+      "background": "linear-gradient(135deg, rgba(255, 122, 89, 0.82), rgba(251, 146, 60, 0.7), rgba(252, 211, 77, 0.62))"
+    },
+    {
+      "category": "Speaking",
+      "date": "April 03, 2026",
+      "title": "Speaking practice prompts that actually expose weak spots",
+      "excerpt": "Use topic variation and follow-up pressure to reveal hesitation, repetition, and vocabulary gaps early.",
+      "url": "#contact",
+      "background": "linear-gradient(135deg, rgba(15, 118, 110, 0.82), rgba(52, 211, 153, 0.68), rgba(190, 242, 100, 0.58))"
+    }
+  ]
+}

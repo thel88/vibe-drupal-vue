@@ -1,0 +1,22 @@
+{
+  "formId": "ielts-contact-main",
+  "eyebrow": "Form Contact",
+  "title": "Talk to an IELTS advisor about your study goal",
+  "description": "Share your current level, target band, and timeline. We will map the most suitable learning path and study intensity for you.",
+  "submitLabel": "Send My Request",
+  "goals": ["5.5", "6.0", "6.5", "7.0", "7.5+"],
+  "details": [
+    {
+      "label": "Phone",
+      "value": "+84 28 5555 2026"
+    },
+    {
+      "label": "Email",
+      "value": "advisor@brightpathielts.com"
+    },
+    {
+      "label": "Response Window",
+      "value": "Within 24 business hours"
+    }
+  ]
+}

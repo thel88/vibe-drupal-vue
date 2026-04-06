@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Front page template for the Vibe Landing theme.
+ */
+#}
+<link rel="stylesheet" href="{{ directory }}/dist/app.css" crossorigin>
+<div id="app"></div>
+
+<noscript>
+  <div class="vibe-main vibe-main--content">
+    <div class="vibe-container">
+      <section class="vibe-card vibe-content-card">
+        <h1>{{ theme_site_name }}</h1>
+        <p>{{ 'This page requires JavaScript to load the Vue frontend.'|t }}</p>
+      </section>
+    </div>
+  </div>
+</noscript>
+
+<script type="module" src="{{ directory }}/dist/app.js" crossorigin></script>

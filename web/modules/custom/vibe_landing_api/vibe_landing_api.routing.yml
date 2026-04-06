@@ -1,0 +1,63 @@
+vibe_landing_api.site_shell:
+  path: '/api/ielts-landing/site-shell'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::siteShell'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.main_menu:
+  path: '/api/ielts-landing/main-menu'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::mainMenu'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.hero_banner:
+  path: '/api/ielts-landing/hero-banner'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::heroBanner'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.about_us:
+  path: '/api/ielts-landing/about-us'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::aboutUs'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.services:
+  path: '/api/ielts-landing/services'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::services'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.news:
+  path: '/api/ielts-landing/news'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::news'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.contact_form:
+  path: '/api/ielts-landing/contact-form'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::contactForm'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.footer:
+  path: '/api/ielts-landing/footer'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::footer'
+  requirements:
+    _access: 'TRUE'
+
+vibe_landing_api.contact_submit:
+  path: '/api/ielts-landing/contact-submit'
+  defaults:
+    _controller: '\Drupal\vibe_landing_api\Controller\LandingApiController::contactSubmit'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'

@@ -1,0 +1,40 @@
+{
+  "eyebrow": "IELTS English Intensive Track",
+  "title": "Build the English habits that move your IELTS score faster.",
+  "description": "BrightPath IELTS combines strategic band-score coaching, speaking correction, and weekly diagnostics so learners can study English with structure instead of guessing what to do next.",
+  "primaryCta": {
+    "label": "Start Free Assessment",
+    "url": "#contact"
+  },
+  "secondaryCta": {
+    "label": "Explore Programs",
+    "url": "#services"
+  },
+  "metrics": [
+    { "value": "7.0+", "label": "Target band focus for university and work visas" },
+    { "value": "12 Weeks", "label": "Structured sprint for measurable improvement" },
+    { "value": "98%", "label": "Learners complete weekly study missions" }
+  ],
+  "spotlight": {
+    "badge": "Live Mentoring",
+    "title": "A plan for every IELTS skill every week",
+    "description": "Reading, listening, writing, and speaking are mapped into one accountable schedule, with coach feedback where students usually lose the most points.",
+    "points": [
+      {
+        "title": "Writing Lab",
+        "description": "Task 1 and Task 2 feedback with sentence-level correction.",
+        "meta": "2 sessions/week"
+      },
+      {
+        "title": "Speaking Clinic",
+        "description": "Cue card rehearsal, follow-up drills, and pronunciation refinement.",
+        "meta": "Small group"
+      },
+      {
+        "title": "Mock Test Review",
+        "description": "Weekly score review with action items for the next study cycle.",
+        "meta": "Band tracking"
+      }
+    ]
+  }
+}

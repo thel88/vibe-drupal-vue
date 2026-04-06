@@ -1,0 +1,19 @@
+{
+  "brand": {
+    "mark": "BP",
+    "name": "BrightPath IELTS",
+    "tagline": "Study English with a clear score roadmap"
+  },
+  "headerBar": {
+    "schedule": "Mon - Sun | 08:00 - 21:00",
+    "email": "hello@brightpathielts.com",
+    "cta": {
+      "label": "Book Placement Test",
+      "url": "#contact"
+    }
+  },
+  "stats": {
+    "students": "4,800+ active learners",
+    "score": "Average band gain: +1.5"
+  }
+}

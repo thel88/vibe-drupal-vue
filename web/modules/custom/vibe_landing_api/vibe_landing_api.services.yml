@@ -1,0 +1,10 @@
+services:
+  vibe_landing_api.response_builder:
+    class: Drupal\vibe_landing_api\Service\LandingApiResponseBuilder
+    arguments:
+      - '@entity_type.manager'
+
+  vibe_landing_api.cors_subscriber:
+    class: Drupal\vibe_landing_api\EventSubscriber\LandingApiCorsSubscriber
+    tags:
+      - { name: event_subscriber }

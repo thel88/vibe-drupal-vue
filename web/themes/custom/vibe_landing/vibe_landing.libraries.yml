@@ -1,0 +1,22 @@
+base:
+  css:
+    theme:
+      https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap: { type: external, minified: true }
+
+legacy_theme:
+  css:
+    theme:
+      css/vibe-landing.css: {}
+
+vue_app:
+  css:
+    theme:
+      https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap: { type: external, minified: true }
+      dist/app.css: { minified: true }
+  js:
+    dist/app.js:
+      attributes:
+        type: module
+      minified: true
+  dependencies:
+    - core/drupalSettings

@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function vibe_landing_content_import_install(): void {
+  \Drupal::service('vibe_landing_content_import.importer')->importAll();
+}
+
+/**
+ * Re-imports landing content from the FE mock JSON files.
+ */
+function vibe_landing_content_import_update_11001(): void {
+  \Drupal::service('vibe_landing_content_import.importer')->importAll();
+}
